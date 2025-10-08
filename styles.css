@@ -1,0 +1,148 @@
+:root {
+  --bg-color: #0a0010;
+  --panel-bg: #120016;
+  --accent: #b000ff;
+  --accent-light: rgba(180, 0, 255, 0.6);
+  --accent-border: rgba(200, 0, 255, 0.3);
+  --button-bg: #2b0055;
+  --button-hover: #3f0077;
+  --text-color: #e3e3e3;
+  --radius: 14px;
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+h1 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 10px var(--accent-light);
+}
+
+/* Contenedor principal */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* Panel lateral */
+.toolbox {
+  background: var(--panel-bg);
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 25px var(--accent-light), inset 0 0 12px rgba(0, 0, 100, 0.5);
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toolbox button {
+  padding: 12px;
+  background: var(--button-bg);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.toolbox button:hover {
+  background: var(--button-hover);
+  transform: scale(1.03);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #00bcd4, #0078d7);
+}
+button.primary:hover {
+  background: linear-gradient(135deg, #00e5ff, #0094ff);
+}
+
+button.success {
+  background: linear-gradient(135deg, #5a00ff, #9c00ff);
+}
+button.success:hover {
+  background: linear-gradient(135deg, #7a00ff, #c500ff);
+}
+
+/* Canvas */
+.canvas-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 850px;
+  overflow: hidden;
+}
+
+#canvas {
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  max-height: 600px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  background-color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 🔍 Lupa */
+#magnifier {
+  display: none;
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 1600px 1200px; /* se ajusta dinámicamente con JS */
+}
+
+/* Footer */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .toolbox {
+    width: 90%;
+  }
+
+  #canvas {
+    max-width: 100%;
+  }
+}

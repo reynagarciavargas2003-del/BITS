@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor de mapa de bits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🖌️ Editor de mapa de bits</h1>
+  </header>
+
+  <main class="container">
+    <!-- Panel de herramientas -->
+    <aside class="toolbox">
+      <h2>Panel de herramientas</h2>
+
+      <div class="file-input">
+        <label for="fileInput">📂 Seleccionar imagen</label>
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+
+      <section class="tools">
+        <h3>🎨 Filtros</h3>
+        <button id="grayscale">Escala de grises</button>
+        <button id="invert">Invertir colores</button>
+        <button id="distort">Distorsionar</button>
+        <button id="reset" class="secondary">Restablecer</button>
+      </section>
+
+      <section class="adjustments">
+        <h3>💡 Ajustes</h3>
+        <label for="brightness">Brillo: <span id="brightnessValue">0</span></label>
+        <input type="range" id="brightness" min="-100" max="100" value="0" step="1">
+      </section>
+
+      <section class="actions">
+        <button id="apply" class="primary">Aplicar cambios</button>
+        <button id="download" class="success">Descargar imagen</button>
+      </section>
+    </aside>
+
+    <!-- Canvas -->
+    <section class="canvas-section">
+      <canvas id="canvas" aria-label="Área de edición de imagen"></canvas>
+      <div id="magnifier"></div> <!-- 🔍 Lupa -->
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Editor de mapa de bits | Desarrollado con ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
